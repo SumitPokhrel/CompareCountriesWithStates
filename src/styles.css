@@ -1,0 +1,292 @@
+:root {
+  /* Instrument panel: cool charcoal ground, two signal colours that
+     encode which side of the comparison you are looking at. */
+  --ground: #101418;
+  --ground-lift: #171c22;
+  --land: #2b333b;
+  --land-edge: #4a545f;
+  --land-hover: #3d4751;
+  --ink: #e8ecef;
+  --ink-quiet: #8c98a4;
+  --state-signal: #57bfae;
+  --country-signal: #d8b878;
+
+  --face-body: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  --face-figure: ui-monospace, SFMono-Regular, Menlo, Consolas,
+    "Liberation Mono", monospace;
+
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--face-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+.app {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+  max-width: 1500px;
+  margin: 0 auto;
+}
+
+/* Header */
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  border-bottom: 1px solid var(--land-edge);
+  padding-bottom: 1.25rem;
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(1.6rem, 3.4vw, 2.5rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+
+.title__break {
+  color: var(--ink-quiet);
+}
+
+.control {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.control__label {
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-quiet);
+}
+
+.control__select {
+  appearance: none;
+  background: var(--ground-lift);
+  color: var(--ink);
+  border: 1px solid var(--land-edge);
+  border-radius: 2px;
+  padding: 0.55rem 2.25rem 0.55rem 0.85rem;
+  font-family: var(--face-body);
+  font-size: 0.95rem;
+  cursor: pointer;
+  background-image: linear-gradient(45deg, transparent 50%, var(--ink-quiet) 50%),
+    linear-gradient(135deg, var(--ink-quiet) 50%, transparent 50%);
+  background-position: calc(100% - 18px) 52%, calc(100% - 13px) 52%;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+}
+
+.control__select:focus-visible {
+  outline: 2px solid var(--state-signal);
+  outline-offset: 2px;
+}
+
+/* Stage */
+
+.stage {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(280px, 0.85fr);
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  align-items: center;
+}
+
+.stage__map {
+  min-width: 0;
+}
+
+.map {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.state {
+  fill: var(--land);
+  stroke: var(--ground);
+  stroke-width: 1;
+  cursor: pointer;
+  transition: fill 140ms ease;
+}
+
+.state:hover,
+.state--hovered {
+  fill: var(--land-hover);
+}
+
+.state--pinned {
+  fill: var(--state-signal);
+}
+
+.state--pinned.state--hovered {
+  fill: var(--state-signal);
+}
+
+.state:focus-visible {
+  outline: none;
+  stroke: var(--state-signal);
+  stroke-width: 2;
+}
+
+/* Panel */
+
+.panel {
+  border-left: 1px solid var(--land-edge);
+  padding-left: clamp(1.25rem, 2.5vw, 2rem);
+  animation: rise 220ms ease both;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+.panel__status {
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-quiet);
+  margin-bottom: 1.75rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.4rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-quiet);
+}
+
+.name {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.1;
+}
+
+.side--state .name {
+  color: var(--state-signal);
+}
+
+.side--country .name {
+  color: var(--country-signal);
+}
+
+.figure {
+  margin: 0;
+  font-family: var(--face-figure);
+  font-size: clamp(1.05rem, 1.8vw, 1.3rem);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+.figure--missing {
+  color: var(--ink-quiet);
+}
+
+.unit {
+  color: var(--ink-quiet);
+  font-size: 0.78em;
+  margin-left: 0.5ch;
+}
+
+/* The bridge is the absolute difference, drawn as the thing that
+   physically joins the two halves of the readout. */
+
+.bridge {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin: 1.75rem 0;
+}
+
+.bridge__rule {
+  flex: 1;
+  height: 1px;
+  background: var(--land-edge);
+}
+
+.bridge__chip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  white-space: nowrap;
+}
+
+.bridge__label {
+  font-size: 0.62rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-quiet);
+}
+
+.bridge__value {
+  font-family: var(--face-figure);
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.prompt {
+  margin: 0 0 0.4rem;
+  font-size: 1rem;
+}
+
+.prompt--quiet {
+  color: var(--ink-quiet);
+}
+
+.footer {
+  border-top: 1px solid var(--land-edge);
+  padding-top: 1rem;
+  font-size: 0.78rem;
+  color: var(--ink-quiet);
+}
+
+@media (max-width: 860px) {
+  .stage {
+    grid-template-columns: 1fr;
+  }
+
+  .panel {
+    border-left: none;
+    border-top: 1px solid var(--land-edge);
+    padding-left: 0;
+    padding-top: 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
